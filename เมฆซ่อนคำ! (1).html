@@ -1,0 +1,319 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="fitkit-css">
+/* fitkit: ปรับขนาดตามจอ + ปุ่มเต็มจอ */
+.fk-ic{display:inline-block;vertical-align:-0.15em}
+.fk-ic .fk-b{display:none}
+html.fk-on .fk-ic .fk-a{display:none}
+html.fk-on .fk-ic .fk-b{display:inline}
+</style>
+<style id="credit-css">
+#mn{padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 34px))!important} /* เว้นที่ให้ป้ายชื่อผู้สร้าง ไม่ให้ทับปุ่ม */
+.fk-credit{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:5;margin:0!important;padding:3px 11px 4px;border-radius:999px;background:rgba(255,255,255,.82);color:#3b3350;font-size:12.5px;font-weight:600;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+</style>
+</head><body>
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>เมฆซ่อนคำ!</title>
+<meta name="claude:search" content="เกมฝึกอ่านคำมาตราแม่กกสำหรับเด็ก จับเมฆที่ซ่อนคำสะกดด้วยเสียง ก ภายใน 3 นาที ฉากท้องฟ้าสีสดกับรุ้งและเมฆการ์ตูน เกมภาษาไทย มาตราตัวสะกด">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#5fb4ff;font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;color:#1d3b6e;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+body.play canvas{cursor:default}
+.hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:none;gap:10px;align-items:center;pointer-events:none}
+body.play .hud,body.pause .hud{display:flex}
+.pill{background:rgba(255,255,255,.88);border:3px solid #fff;border-radius:18px;padding:3px 16px;box-shadow:0 5px 0 rgba(30,80,160,.25);font-weight:800;font-size:24px;white-space:nowrap;line-height:1.1}
+.pill small{font-size:11px;font-weight:600;opacity:.6;display:block}
+#cb{display:none;background:linear-gradient(#ffd23f,#ff9a1f);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.bar{flex:1;height:24px;background:rgba(255,255,255,.5);border:3px solid #fff;border-radius:99px;overflow:hidden;box-shadow:0 5px 0 rgba(30,80,160,.2)}
+.bar i{display:block;height:100%;width:100%;transform-origin:left;will-change:transform;background:linear-gradient(90deg,#43d98a,#ffe14d);border-radius:99px}
+.bar.low i{background:linear-gradient(90deg,#ff5b6e,#ff9a3d)}
+.ib{color:#1d3b6e;pointer-events:auto;cursor:pointer;width:46px;height:46px;border-radius:16px;border:3px solid #fff;background:#fff;box-shadow:0 5px 0 rgba(30,80,160,.25);font-size:20px}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow:auto}
+.ov.on{display:flex}
+.ov{justify-content:flex-start}
+.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
+#mn>.card{margin-bottom:auto}
+.hud{zoom:var(--fkzh,1)}
+@media (max-width:479px){.hud [data-fs]{display:none}}
+html.fk-short #mn.on{flex-direction:row;align-items:center;justify-content:center;gap:28px}
+html.fk-short #mn>*{margin-top:auto;margin-bottom:auto}
+html.fk-short #mn h1{font-size:58px;flex:0 1 auto}
+html.fk-short #mn .card{max-width:460px;padding:14px 18px}
+html.fk-short .seg{margin:8px 0 10px}
+html.fk-short .hud{padding-top:calc(env(safe-area-inset-top,0px) + 6px)}
+#pa,#en,#hs{background:rgba(20,60,120,.28);backdrop-filter:blur(4px)}
+.card{background:linear-gradient(rgba(255,255,255,.95),rgba(224,241,255,.92));border:4px solid #fff;border-radius:30px;padding:22px 26px;max-width:540px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(20,60,140,.35),0 8px 0 rgba(30,80,160,.2)}
+h1{font-size:clamp(46px,11vw,92px);font-weight:800;line-height:1.15;text-align:center;color:#fff;-webkit-text-stroke:2px #2a6fd1;paint-order:stroke fill;text-shadow:0 6px 0 #2a6fd1,0 14px 24px rgba(20,60,140,.4)}
+h1 span{display:block;font-size:.62em;color:#ffe14d;-webkit-text-stroke:2px #d9680c;text-shadow:0 6px 0 #d9680c,0 14px 24px rgba(20,60,140,.4)}
+h2{font-size:30px;font-weight:800}
+.btn{font:inherit;font-weight:800;font-size:22px;border:0;cursor:pointer;color:#fff;padding:12px 36px;border-radius:20px;background:linear-gradient(#ffb020,#ff7a1a);box-shadow:0 6px 0 #c4520c,0 12px 20px rgba(0,0,0,.2);text-shadow:0 2px 0 rgba(0,0,0,.2);margin:4px}
+@keyframes bob{50%{transform:translateY(-9px)}}h1{animation:bob 3.4s ease-in-out infinite}#tm::before{content:'⏱ ';font-size:18px}.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c4520c}
+.btn.b{background:linear-gradient(#5cc8ff,#2f86f0);box-shadow:0 6px 0 #1b5bb5,0 12px 20px rgba(0,0,0,.2)}
+.btn.b:active{box-shadow:0 2px 0 #1b5bb5}
+.seg{display:flex;gap:8px;justify-content:center;margin:10px 0 14px}
+.seg button{font:inherit;font-weight:600;font-size:17px;padding:8px 18px;border-radius:14px;border:3px solid #bfe0ff;background:#fff;color:#1d3b6e;cursor:pointer}
+.seg button.on{background:linear-gradient(#5cc8ff,#2f86f0);color:#fff;border-color:#fff;box-shadow:0 4px 0 #1b5bb5}
+.dl{display:none}.cdl .dl{display:inline-block}
+#hl{max-height:48vh;overflow:auto}.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 10px 6px 16px;margin-top:8px;text-align:left}.row b{font-size:26px;color:#ff7a1a;min-width:60px}.row small{flex:1;font-size:13px;opacity:.75;line-height:1.35}
+#ts{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);background:#1d3b6e;color:#fff;padding:8px 20px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}#ts.on{opacity:1}
+p.t{font-size:15px;line-height:1.5;opacity:.8}
+.big{font-size:64px;font-weight:800;line-height:1;color:#ff7a1a}
+.sec{text-align:left;margin-top:10px;font-weight:600;font-size:15px}
+.ch{display:inline-block;margin:3px 3px 0 0;padding:2px 12px;border-radius:99px;font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:700;font-size:19px;background:#d9f7e6;color:#127a45}
+.ch.x{background:#ffe0e3;color:#b3243a}.ch.m{background:#fff0cc;color:#a86500}.ch.e{background:#eef3fa;color:#9ab}
+.nr{display:inline-block;background:#ff5b6e;color:#fff;border-radius:99px;padding:2px 14px;font-weight:800;font-size:15px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="pill"><small>⭐ คะแนน</small><span id="sc">0</span></div><div class="pill" id="cb"></div><div class="bar" id="bar"><i id="tb"></i></div><div class="pill" id="tm">180</div><button class="ib" id="mu">🔊</button><button class="ib" id="pb">⏸</button><button class="ib" data-fs aria-label="เต็มจอ"><svg class="fk-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fk-a" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fk-b" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
+<div class="ov on" id="mn"><h1>เมฆซ่อนคำ!<span>แม่กก</span></h1>
+<div class="card"><p class="t">แตะเลือกคำที่สะกดด้วยมาตรา<b>แม่กก</b> <span style="white-space:nowrap">(ก ข ค ฆ สะกด)</span><br>ห้ามโดนคำที่ไม่ใช่แม่กก!</p>
+<div class="seg" id="sg"><button data-d="easy" class="on">ธรรมดา</button><button data-d="normal">เร็ว</button><button data-d="hard">เร็วมาก</button></div>
+<button class="btn" id="go">▶ เริ่มเกม</button><button class="btn b" id="hb">🏅 ประวัติ</button><br><button class="btn b s" data-fs style="font-size:17px;padding:8px 22px"><svg class="fk-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fk-a" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fk-b" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg> <span class="fk-l">เต็มจอ</span></button><p class="t" id="bs" style="margin-top:6px"></p></div><div class="fk-credit">สร้างโดยนางดาวเรือง ทองสุ</div></div>
+<div class="ov" id="pa"><div class="card"><h2>พักเกม ☕</h2><br><button class="btn" id="rs">เล่นต่อ</button><button class="btn b" id="ex">กลับเมนู</button><br><button class="btn b" data-fs style="font-size:17px;padding:8px 22px"><svg class="fk-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fk-a" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fk-b" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg> <span class="fk-l">เต็มจอ</span></button></div></div>
+<div class="ov" id="en"><div class="card"><h2>หมดเวลา! 🎉</h2><div id="st" style="font-size:40px;letter-spacing:6px;margin:4px 0"></div><div class="big" id="fs">0</div><p class="t" id="fb"></p>
+<div class="sec">✅ จับถูก<br><span id="r1"></span></div><div class="sec">❌ จับผิด (ไม่ใช่แม่กก)<br><span id="r2"></span></div><div class="sec">👀 ปล่อยผ่าน (พลาดคำแม่กก)<br><span id="r3"></span></div><br>
+<button class="btn" id="ag">เล่นอีกครั้ง</button><button class="btn b" id="hm">เมนู</button><button class="btn b dl" id="sv">📥 บันทึกผลเป็นรูป PNG</button></div></div>
+<div class="ov" id="hs"><div class="card"><h2>🏅 ประวัติคะแนน</h2><div id="hl"></div><br><button class="btn" id="hx">ปิด</button></div></div><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d',{alpha:false,desynchronized:true}),G=g,R=(a,b)=>a+Math.random()*(b-a);
+const OK=[/*ตรงมาตรา*/'นก','บอก','มาก','โลก','ตก','บก','ฉาก','จาก','สุก','ลูก','ผูก','ถูก','ปีก','ฉีก','ศอก','ลอก','เด็ก','เล็ก','เปียกโชก','รัก','หนัก','ยาก','ปาก','ผัก',/*ไม่ตรงมาตรา*/'เลข','สุนัข','มุข','โรค','เทคนิค','พรรค','บริจาค','วัคซีน','เมฆ','โชคดี','ภาค','สุขใจ','ผาสุก','สุข','โชค',/*คำที่เพิ่มจากคลังคำของครู*/'เกลือก','โกหก','ขลุก','จมูก','จ้อกแจ้ก','จักตอก','ชักลาก','ชาดก','ดอกบุก','ตกใจ','ทาก','นกกระสา','นกเงือก','ยักษ์','นกแสก','ปกติ','ปลาดุก','ปลุก','ปักเป้า','ปักษา','ปลาอุก','แปลก','ผลักไส','แฝก','พยักหน้า','พราก','พลาสติก','พลิก','มรดก','มะกอก','มะดูก','ไม้ยมก','ลูกมะกอก','ลูกมะดูก','เลิกคิ้ว','วิตก','ศึกษา','สกปรก','สมาชิก','สักครู่','สำลัก','หญ้าแพรก','หยากไย่','ห่อหมก','อ้าปาก','แอโรบิก','นาคปรก','มหัพภาค','วรรค','สมัคร','สามัคคี','สุขทุกข์'],NO=['กบ','ดาว','ลม','รถ','รูป','แมว','น้ำ','ปลา','หมา','ดิน','ไฟ','มือ','ตา','บ้าน',/*คำหลอกที่เพิ่มจากคลังคำของครู (คำจากมาตราอื่น)*/'ไพเราะ','พงไพร','ลีลาศ','วันเพ็ญ','ริบหรี่','ซ่อมเสริม','อุบาย','เกี่ยว','ธุระ','ระฆัง','สะพัด','เปลี่ยน','ทะเลสาบ','เสื่อมโทรม','ท้ายซอย','มะพร้าว','เปียโน','ตั่ง','พูดปด','แปรผัน','ประทับ','มอมแมม','เอ่ย','ประเดี๋ยว','เธอ','แมลง','โอกาส','ยุบล','สาปแช่ง','เตรียม','หน่อย','เขี้ยวแก้ว','เมนู','หนึ่ง','อากาศ','หม่อนไหม','มรณภาพ','ล้ม','ข่าย','เหว','พารา','อ่าง','ราชกิจ','หล่น','จับ','พร้อม','ปุยฝ้าย','ข้าวเหนียว','โพ','หลวง','อุโบสถ','เพื่อน','เหยียบ','ความ','คอย','ทิวแถว','มรคา','แสดง','สอดไส้','สัญจร','เปรียบเทียบ','พยายาม','ป้าย','ท้าวไท','โสภา','ตาชั่ง','ประหลาด','บ้านป้า','ชีพ','กล่อม','ปราศรัย','หาข่าว','มะกะโรนี','คูปอง','หมวดหมู่','บันได','พลีชีพ'];
+const DF={easy:{v:55,sp:1.2,w:.3,s:1.2},normal:{v:85,sp:.9,w:.4,s:1},hard:{v:125,sp:.62,w:.5,s:.85}};
+let W,H,diff='easy',st='menu',score=0,combo=0,time=180,spT=0,clouds=[],ps=[],fl=[],tr=[],shake=0,flash=0,res,muted=false,ang=0,lastSec=180;
+const m={x:-99,y:-99,lx:-99,ly:-99,act:false,touch:false};let occ=[];
+const bg=Array.from({length:7},(_,i)=>({x:R(0,1),y:R(.08,.7),r:R(30,60),v:R(4,12)/1000}));
+let D=1,BG,sprites={};
+function bake(){BG=document.createElement('canvas');BG.width=W*D;BG.height=H*D;const x=BG.getContext('2d');x.scale(D,D);sky(0,x);const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(10,40,120,0)');v.addColorStop(1,'rgba(10,40,120,.28)');x.fillStyle=v;x.fillRect(0,0,W,H)}
+let S=1;
+function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;S=Math.max(.75,Math.min(2,Math.min(W/420,H/560)));cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);sprites={};bake()}
+addEventListener('resize',rs);rs();
+const FS='กขคนกเลขมาก0123456789+-',loadFonts=()=>Promise.all(['700 40px Sarabun','700 40px Mali','400 20px Mali'].map(f=>document.fonts.load(f,FS)));let KC={};const KX=document.createElement('canvas').getContext('2d');function kOf(w){let k=KC[w];if(k)return k;KX.font="700 100px Sarabun,'Noto Sans Thai',sans-serif";k=Math.max(1,Math.min(1.9,(KX.measureText(w).width/100*1.1-.42)/1.9));return KC[w]=k}
+loadFonts().then(()=>{sprites={};KC={}}).catch(()=>{});
+const bestOf=d=>{try{return+localStorage.getItem('cc_'+d)||0}catch(e){return 0}};
+const setBest=(d,v)=>{try{localStorage.setItem('cc_'+d,v)}catch(e){}};
+/* audio */
+let ac;const A=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return ac};
+function tone(f,d=.15,ty='sine',v=.12,sl=0,dl=0){if(muted)return;const a=A();if(!a)return;const o=a.createOscillator(),n=a.createGain(),s=a.currentTime+dl;o.type=ty;o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(sl,s+d);n.gain.setValueAtTime(v,s);n.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(n).connect(a.destination);o.start(s);o.stop(s+d)}
+const SC=[523,587,659,784,880,1047,1175,1319];let mi=0;
+setInterval(()=>{if(st==='play'||st==='menu')tone(SC[[0,2,4,2,5,4,2,1][mi++%8]]/2,.6,'sine',.03)},480);
+/* game flow */
+function setSt(s){st=s;document.body.className=s==='play'?'play':s==='pause'?'pause':'';['mn','pa','en'].forEach(i=>$('#'+i).classList.remove('on'));if(s==='menu')$('#mn').classList.add('on');if(s==='pause')$('#pa').classList.add('on');if(s==='end')$('#en').classList.add('on')}
+function start(){A()&&ac.resume();score=0;combo=0;time=180;lastSec=180;clouds=[];ps=[];fl=[];tr=[];res={ok:[],bad:[],miss:[]};spT=.2;m.lx=-99;setSt('play');ui()}
+function end(){setSt('end');const b=bestOf(diff),nw=score>b&&score>0;if(nw)setBest(diff,score);$('#fs').textContent=score;const ns=res.ok.length>=42?3:res.ok.length>=24?2:1;$('#st').textContent='⭐'.repeat(ns)+'☆'.repeat(3-ns);cur={t:Date.now(),d:diff,s:score,a:res.ok.length,b:res.bad.length,m:res.miss.length,ns,w:[...new Set(res.ok)].slice(0,3)};try{const h=hist();h.unshift(cur);localStorage.setItem('cc_h',JSON.stringify(h.slice(0,30)))}catch(e){}$('#fb').innerHTML=nw?'<span class="nr">🏆 สถิติใหม่!</span>':'สถิติสูงสุด: '+Math.max(b,score);
+const ch=(a,c)=>a.length?a.map(w=>`<span class="ch ${c}">${w}</span>`).join(''):'<span class="ch e">—</span>';
+$('#r1').innerHTML=ch(res.ok,'');$('#r2').innerHTML=ch(res.bad,'x');$('#r3').innerHTML=ch([...new Set(res.miss)],'m');[0,2,4,5].forEach((n,i)=>tone(SC[n]*1,.4,'triangle',.15,0,i*.14))}
+const pause=()=>{if(st==='play')setSt('pause')},resume=()=>{if(st==='pause'){m.lx=-99;setSt('play')}};
+$('#go').onclick=start;$('#ag').onclick=start;$('#hm').onclick=()=>{setSt('menu');menu()};$('#ex').onclick=()=>{setSt('menu');menu()};$('#rs').onclick=resume;$('#pb').onclick=pause;
+$('#mu').onclick=()=>{muted=!muted;$('#mu').textContent=muted?'🔇':'🔊'};
+$('#sg').onclick=e=>{const d=e.target.dataset.d;if(!d)return;diff=d;[...$('#sg').children].forEach(b=>b.classList.toggle('on',b.dataset.d===d));menu()};
+function menu(){clouds=[];$('#bs').textContent='🏆 สถิติสูงสุด ('+$('#sg .on').textContent+'): '+bestOf(diff)}menu();
+addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='p'||e.key==='P')st==='play'?pause():resume()});
+addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>document.hidden&&pause());
+/* เมาส์: ฟันได้ตลอดเมื่อขยับ (ไม่ต้องคลิก)
+   มือถือ/ปากกา: ฟันได้เฉพาะตอนนิ้วแตะจอ ยกนิ้วแล้วแตะที่ใหม่ = เริ่มเส้นฟันใหม่จากจุดนั้น ไม่ลากเส้นต่อจากจุดเดิม
+   ตรวจการโดนทันทีที่นิ้วแตะ แตะครั้งเดียวไม่ต้องลากก็เลือกได้ */
+const mv=e=>{if(e.target&&e.target.closest&&e.target.closest('button'))return;
+ const touch=e.pointerType==='touch'||e.pointerType==='pen';
+ if(touch&&e.type==='pointerdown'){m.lx=-99;m.act=true;m.touch=true;occ.length=0}
+ else if(!touch){m.act=true;m.touch=false}
+ if(touch&&!m.act)return;
+ m.x=e.clientX;m.y=e.clientY;
+ if(st!=='play')return;
+ const pts=[];const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of ev)pts.push(q.clientX,q.clientY);pts.push(e.clientX,e.clientY);
+ let ax=m.lx<0?pts[0]:m.lx,ay=m.lx<0?pts[1]:m.ly;
+ for(let i=0;i<pts.length;i+=2){slash(ax,ay,pts[i],pts[i+1]);ax=pts[i];ay=pts[i+1]}
+ m.lx=ax;m.ly=ay};
+addEventListener('pointermove',mv);addEventListener('pointerdown',mv);
+const lift=e=>{if(e.pointerType!=='mouse'){m.act=false;m.lx=-99}};
+addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')m.lx=-99});
+/* helpers */
+function segD(ax,ay,bx,by,px,py){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+t*dx-px,ay+t*dy-py)}
+function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=R(0,6.28),s=R(80,320);ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,l:0,L:R(.5,1.1),c:cols[i%cols.length],z:R(3,8),st:Math.random()<.5})}}
+function spawn(){const d=DF[diff],ok=Math.random()>d.w,L=ok?OK:NO,r=R(42,56)*d.s*S,dir=Math.random()<.5?1:-1;
+const w=L[Math.random()*L.length|0],k=kOf(w);clouds.push({x:dir>0?-r*(1.6*k+.5):W+r*(1.6*k+.5),y:R(Math.min(120,H*.2),Math.max(200,H-r-60)),r,k,vx:dir*R(.8,1.2)*d.v,w,ok,ph:R(0,6.28),s:'f',t:0})}
+/* เมฆซ้อนกัน: โดนเฉพาะก้อนที่อยู่หน้าสุด (ก้อนที่วาดทีหลัง) ก้อนข้างหลังไม่โดนไปด้วย
+   ก้อนที่เพิ่งโดน (กำลังหายไป) ยังบังก้อนข้างหลังอยู่ */
+function slash(ax,ay,bx,by){let body=null,near=null;
+ const test=c=>{const q=1/(1+(c.k-1)*.85),d=segD(ax*q,ay,bx*q,by,c.x*q,c.yy);if(d<c.r*.85)body=c;else if(d<c.r*.85+26)near=c};
+ for(const c of clouds)if(c.s==='f'||c.s==='c')test(c);
+ for(const o of occ)test(o);   /* เงาของก้อนที่เพิ่งโดน ยังบังก้อนข้างหลังจนกว่าจะยกนิ้ว */
+ const t=body||near;if(t&&t.s==='f'){hit(t);occ.push({x:t.x,yy:t.yy,r:t.r,k:t.k,s:'o',t:.6})}}
+function hit(c){c.s='c';c.t=0;c.hx=c.x;c.hy=c.yy;rg.push({x:c.x,y:c.yy,b:performance.now(),c:c.ok?'255,225,90':'255,60,85'});if(c.ok){combo++;const gn=10+Math.min(combo-1,5)*2;score+=gn;res.ok.push(c.w);fl.push({x:c.x,y:c.yy,t:0,w:c.w,n:'+'+gn,c:'#ffb800'});burst(c.x,c.yy,['#ffe14d','#fff','#7be3ff','#ff8ad8'],30);tone(SC[Math.min(combo-1,7)],.3,'triangle',.18);tone(SC[Math.min(combo-1,7)]*2,.25,'sine',.07,0,.07)}
+else{combo=0;score=Math.max(0,score-10);res.bad.push(c.w);c.grey=1;shake=16;flash=1;fl.push({x:c.x,y:c.yy,t:0,w:c.w,n:'-10',c:'#ff3b55'});burst(c.x,c.yy,['#ff3b55','#888','#ffb3bd'],22);tone(220,.35,'sawtooth',.1,80)}ui()}
+function step(dt){const d=DF[diff],play=st==='play';
+if(play){time-=dt;const s=Math.ceil(time);if(s!==lastSec){lastSec=s;if(s<=5&&s>0)tone(880,.1,'square',.05)}if(time<=0){time=0;ui();return end()}}
+spT-=dt;if(spT<=0&&clouds.filter(c=>c.s==='f').length<(play?10:6)){spawn();spT=d.sp*R(.7,1.3)}
+if(play&&m.x>=0&&m.act)tr.push({x:m.x,y:m.y,t:.28});
+if(!(m.act&&m.touch))for(const o of occ)o.t-=dt;occ=occ.filter(o=>o.t>0);
+for(const c of clouds){c.t+=dt;if(c.s==='f'){c.x+=c.vx*dt;c.yy=c.y+Math.sin(c.t*1.6+c.ph)*10;if((c.vx>0&&c.x>W+c.r*(1.7*c.k+.7))||(c.vx<0&&c.x<-c.r*(1.7*c.k+.7))){if(c.ok&&play)res.miss.push(c.w);c.s='d'}}else if(c.s==='c'&&c.t>.3)c.s='d'}
+clouds=clouds.filter(c=>c.s!=='d');
+}
+function ui(){$('#sc').textContent=score;const cb=$('#cb');cb.style.display=combo>1?'block':'none';cb.textContent='คอมโบ ×'+combo}
+/* drawing */
+const PF=[[-1,.15,.62],[-.45,-.25,.72],[.25,-.35,.8],[.9,.05,.6],[0,.25,.75]];
+function cloud(x,y,r,a=1,w,grey,sc=1,rot=0,g=G){const k=w?kOf(w):1;g.save();g.translate(x,y);g.rotate(rot);g.scale(sc,sc);g.globalAlpha=a;g.shadowColor='rgba(40,100,190,.35)';g.shadowBlur=r*.3;g.shadowOffsetY=r*.12;
+const gr=g.createLinearGradient(0,-r,0,r);gr.addColorStop(0,grey?'#eceef5':'#fff');gr.addColorStop(1,grey?'#98a0ba':'#c9e5ff');g.fillStyle=gr;g.beginPath();for(const p of PF){g.moveTo((p[0]*k+p[2])*r,p[1]*r);g.arc(p[0]*k*r,p[1]*r,p[2]*r,0,7)}g.roundRect(-k*r,-.2*r,1.9*k*r,.95*r,.47*r);g.fill();g.shadowColor='transparent';
+g.save();g.clip();const sh=g.createLinearGradient(0,-r*.1,0,r*1.05);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(1,grey?'rgba(70,80,120,.35)':'rgba(90,150,235,.5)');g.fillStyle=sh;g.fillRect(-2*r,-2*r,4*r,4*r);g.restore();
+g.fillStyle='rgba(255,255,255,.88)';g.beginPath();g.arc(-.25*r,-.6*r,.2*r,0,7);g.moveTo(.63*r,-.66*r);g.arc(.5*r,-.66*r,.13*r,0,7);g.fill();
+g.fillStyle=grey?'rgba(130,130,160,.3)':'rgba(255,130,165,.42)';g.beginPath();g.arc(-.72*k*r,.5*r,.11*r,0,7);g.moveTo(.72*k*r+.11*r,.46*r);g.arc(.72*k*r,.46*r,.11*r,0,7);g.fill();
+if(w){let fs=r*1.1;const F2=n=>`700 ${n}px Sarabun,'Noto Sans Thai',sans-serif`;g.font=F2(fs);const tw=g.measureText(w).width,mx=(1.9*k+.42)*r;if(tw>mx){fs*=mx/tw;g.font=F2(fs)}g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=r*.2;g.strokeStyle='#fff';g.strokeText(w,0,r*.08);g.fillStyle=grey?'#555a70':'#1d3b6e';g.fillText(w,0,r*.08)}g.restore()}
+function sky(t,g=G){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3a63f0');gr.addColorStop(.35,'#4fb0ff');gr.addColorStop(.7,'#a6e3ff');gr.addColorStop(1,'#ffe2cc');g.fillStyle=gr;g.fillRect(0,0,W,H);
+const cx=W*.3,cy=H*1.08,R0=Math.min(W*.9,H*1.05),bw=R0*.055,A0=Math.PI*1.02,A1=Math.PI*1.98;g.save();g.globalAlpha=.2;g.strokeStyle='#fff';g.lineWidth=bw*7;g.beginPath();g.arc(cx,cy,R0-bw*2.5,A0,A1);g.stroke();['#ff3d5a','#ff8a1f','#ffe033','#3fdc7a','#2fb6ff','#7a6bff'].forEach((c,i)=>{g.strokeStyle=c;g.globalAlpha=.9;g.shadowColor=c;g.shadowBlur=14;g.lineWidth=bw+1;g.beginPath();g.arc(cx,cy,R0-i*bw,A0,A1);g.stroke()});g.restore();
+const sx=W*.85,sy=H*.17,sr=Math.min(W,H)*.07;g.save();g.translate(sx,sy);g.globalCompositeOperation='lighter';
+let gl=g.createRadialGradient(0,0,sr*.5,0,0,sr*5);gl.addColorStop(0,'rgba(255,230,140,.7)');gl.addColorStop(1,'rgba(255,230,140,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,sr*5,0,7);g.fill();
+g.restore();
+gl=g.createRadialGradient(sx-sr*.25,sy-sr*.25,0,sx,sy,sr);gl.addColorStop(0,'#fffbe0');gl.addColorStop(1,'#ffc23a');g.fillStyle=gl;g.beginPath();g.arc(sx,sy,sr,0,7);g.fill();
+
+for(let k=0;k<2;k++){g.fillStyle=k?'rgba(255,255,255,.95)':'rgba(220,238,255,.8)';g.beginPath();for(let x=-40;x<W+80;x+=70){const y=H-(k?14:34)+Math.sin(x*.02+k*2+t*.3)*10;g.moveTo(x+60,y);g.arc(x,y,60,0,7)}g.fill();g.fillRect(0,H-(k?14:34)+4,W,60)}}
+function net(t){if(m.x<0||st!=='play')return;
+for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];if(b.t<=0)continue;g.globalCompositeOperation='lighter';g.strokeStyle=`hsla(${(i*14+performance.now()/6)%360},95%,70%,${b.t*2.2})`;g.lineWidth=b.t*80;g.lineCap='round';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}g.globalCompositeOperation='source-over';
+/* ไม่วาดตาข่ายแล้ว เหลือแค่แสงสายรุ้งตามรอยที่ลาก */}
+const E={tm:$('#tm'),tb:$('#tb'),bar:$('#bar')};let hs=-1;
+function cloudSpr(r,w,grey){r=Math.round(r/2)*2;const k=(w||'')+'|'+(grey?1:0)+'|'+r;let s=sprites[k];if(s)return s;s=document.createElement('canvas');s.lw=Math.ceil(r*(2*(w?kOf(w):1)+2.3));s.lh=Math.ceil(r*3.2);s.width=s.lw*D;s.height=s.lh*D;const x=s.getContext('2d');x.scale(D,D);cloud(s.lw/2,s.lh/2,r,1,w,grey,1,0,x);return sprites[k]=s}
+function blit(s,x,y,a,sc,rot){g.globalAlpha=a;if(sc===1&&!rot)g.drawImage(s,x-s.lw/2,y-s.lh/2,s.lw,s.lh);else{g.save();g.translate(x,y);g.rotate(rot||0);g.scale(sc,sc);g.drawImage(s,-s.lw/2,-s.lh/2,s.lw,s.lh);g.restore()}g.globalAlpha=1}
+function rays(t){const sr=Math.min(W,H)*.07;g.save();g.translate(W*.85,H*.17);g.globalCompositeOperation='lighter';g.rotate(t*.12);g.fillStyle='rgba(255,240,170,.14)';g.beginPath();for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.moveTo(0,0);g.lineTo(sr*8,-sr*.7);g.lineTo(sr*8,sr*.7)}g.fill();g.restore()}
+function bgc(dt){for(const b of bg){b.x=(b.x+b.v*dt)%1.3;blit(cloudSpr(b.r,'',0),b.x*W*1.1-b.r*2,b.y*H,.55,1,0)}}
+let cur,DL=null;const DN={easy:'ธรรมดา',normal:'เร็ว',hard:'เร็วมาก'};
+function hist(){try{return JSON.parse(localStorage.getItem('cc_h'))||[]}catch(e){return[]}}
+function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2200)}
+(async()=>{try{if(window.claude&&claude.use){DL=await claude.use('downloads');if(DL)document.documentElement.classList.add('cdl')}}catch(e){}})();
+function openHist(){const h=hist();$('#hl').innerHTML=h.length?h.map((r,i)=>`<div class="row"><b>${r.s}</b><small>${DN[r.d]} • ${new Date(r.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}<br>✅${r.a} ❌${r.b} 👀${r.m}</small><span>${'⭐'.repeat(r.ns)}</span><button class="ib dl" data-i="${i}">📥</button></div>`).join(''):'<p class="t">ยังไม่มีผลคะแนน เล่นเกมแรกเลย!</p>';$('#hs').classList.add('on')}
+$('#hb').onclick=openHist;$('#hx').onclick=()=>$('#hs').classList.remove('on');$('#sv').onclick=()=>cur&&savePNG(cur);$('#hl').onclick=e=>{const b=e.target.closest('[data-i]');if(b)savePNG(hist()[+b.dataset.i])};
+async function savePNG(r){if(!DL||!r)return;try{const c=await card(r),b=await new Promise(o=>c.toBlob(o,'image/png'));await DL.save({filename:'mek-son-kham-'+r.s+'.png',data:b});toast('บันทึกแล้ว ✓')}catch(e){if(!e||e.code!=='declined')toast('บันทึกไม่สำเร็จ')}}
+async function card(r){try{await loadFonts()}catch(e){}
+const w=1080,h=1350,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),F=(n,s)=>x.font=`${n} ${s}px Mali,'Noto Sans Thai',sans-serif`;
+let gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3a63f0');gr.addColorStop(.4,'#4fb0ff');gr.addColorStop(.75,'#a6e3ff');gr.addColorStop(1,'#ffe2cc');x.fillStyle=gr;x.fillRect(0,0,w,h);
+gr=x.createRadialGradient(900,150,10,900,150,380);gr.addColorStop(0,'rgba(255,240,170,.95)');gr.addColorStop(.3,'rgba(255,215,90,.6)');gr.addColorStop(1,'rgba(255,215,90,0)');x.fillStyle=gr;x.fillRect(0,0,w,700);
+['#ff3d5a','#ff8a1f','#ffe033','#3fdc7a','#2fb6ff','#7a6bff'].forEach((q,i)=>{x.strokeStyle=q;x.globalAlpha=.9;x.lineWidth=42;x.beginPath();x.arc(540,1480,820-i*42,Math.PI*1.02,Math.PI*1.98);x.stroke()});x.globalAlpha=1;
+const fw=(r.w||[]).filter(q=>kOf(q)<1.12),ws=fw.length?fw:['นก','เมฆ'];
+x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+F(800,150);x.lineWidth=18;x.strokeStyle='#2a6fd1';x.strokeText('เมฆซ่อนคำ!',540,185);x.fillStyle='#fff';x.fillText('เมฆซ่อนคำ!',540,185);F(800,84);x.lineWidth=12;x.strokeStyle='#d9680c';x.strokeText('แม่กก',540,298);x.fillStyle='#ffe14d';x.fillText('แม่กก',540,298);
+
+x.shadowColor='rgba(20,60,140,.35)';x.shadowBlur=50;x.shadowOffsetY=20;x.fillStyle='rgba(255,255,255,.96)';x.beginPath();x.roundRect(90,380,900,860,60);x.fill();x.shadowColor='transparent';cloud(175,372,95,1,ws[0],0,1,0,x);cloud(905,352,85,1,ws[1]||'เลข',0,1,0,x);
+x.fillStyle='#1d3b6e';F(800,54);x.fillText('ผลการเล่น ☁️',540,470);
+F(400,34);x.globalAlpha=.7;x.fillText(new Date(r.t).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})+'  •  ระดับ'+DN[r.d],540,525);x.globalAlpha=1;
+F(600,36);x.fillText('คะแนน',540,610);F(800,200);x.lineWidth=14;x.strokeStyle='#fff';x.strokeText(r.s,540,740);x.fillStyle='#ff7a1a';x.fillText(r.s,540,740);
+F(400,90);x.fillStyle='#1d3b6e';x.fillText('⭐'.repeat(r.ns)+'☆'.repeat(3-r.ns),540,880);
+[['✅','จับถูก',r.a,'#d9f7e6','#127a45'],['❌','จับผิด',r.b,'#ffe0e3','#b3243a'],['👀','ปล่อยผ่าน',r.m,'#fff0cc','#a86500']].forEach((q,i)=>{const bx=130+i*280;x.fillStyle=q[3];x.beginPath();x.roundRect(bx,960,260,170,30);x.fill();x.fillStyle=q[4];F(800,76);x.fillText(q[2],bx+130,1030);F(600,32);x.fillText(q[0]+' '+q[1],bx+130,1095)});
+const acc=r.a+r.b?Math.round(100*r.a/(r.a+r.b)):0;x.fillStyle='#1d3b6e';F(600,34);x.fillText('ความแม่นยำ '+acc+'%',540,1190);
+F(700,32);x.lineWidth=8;x.strokeStyle='#2a6fd1';x.strokeText('เกมฝึกคำในมาตราแม่กก',540,1300);x.fillStyle='#fff';x.fillText('เกมฝึกคำในมาตราแม่กก',540,1300);return c}
+const rg=[],TW=Array.from({length:28},()=>({x:R(0,1),y:R(0,.8),p:R(0,6.28),s:R(1.5,4)})),BD=[{x:.1,y:.3,v:.018,s:1},{x:.5,y:.18,v:.012,s:.8},{x:.8,y:.42,v:.022,s:1.1}];
+function deco(t,dt){g.save();g.globalCompositeOperation='lighter';for(const s of TW){const a=.5+.5*Math.sin(t*2+s.p),x=s.x*W,y=s.y*H,z=s.s*(.6+a*.6);g.fillStyle=`rgba(255,255,255,${a*.7})`;g.beginPath();g.moveTo(x,y-z*2.2);g.lineTo(x+z*.5,y-z*.5);g.lineTo(x+z*2.2,y);g.lineTo(x+z*.5,y+z*.5);g.lineTo(x,y+z*2.2);g.lineTo(x-z*.5,y+z*.5);g.lineTo(x-z*2.2,y);g.lineTo(x-z*.5,y-z*.5);g.fill()}g.restore();
+g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2.5;g.lineCap='round';for(const b of BD){b.x=(b.x+b.v*dt)%1.1;const f=Math.sin(t*7+b.x*30),x=b.x*W-30,y=b.y*H+Math.sin(t+b.s*5)*14,k=b.s*9;g.beginPath();g.moveTo(x-k,y);g.quadraticCurveTo(x-k/2,y-k*.8*f-2,x,y);g.quadraticCurveTo(x+k/2,y-k*.8*f-2,x+k,y);g.stroke()}
+const n=performance.now();for(let i=rg.length-1;i>=0;i--){const q=rg[i],a=(n-q.b)/550;if(a>=1){rg.splice(i,1);continue}g.strokeStyle=`rgba(${q.c},${1-a})`;g.lineWidth=8*(1-a);g.beginPath();g.arc(q.x,q.y,20+a*110,0,7);g.stroke()}
+if(st==='play'&&time<=10){g.fillStyle=`rgba(255,60,70,${.05+.05*Math.sin(t*9)})`;g.fillRect(0,0,W,H)}}
+function loop(ts){const t=ts/1000;const dt=Math.min(t-(loop.l||t),.05);loop.l=t;
+if(st==='play'||st==='menu')step(dt);
+if(st!=='pause'){for(const p of ps){p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=320*dt;p.vx*=.98}ps=ps.filter(p=>p.l<p.L);for(const f of fl)f.t+=dt;fl=fl.filter(f=>f.t<1);for(const q of tr)q.t-=dt;tr=tr.filter(q=>q.t>0);shake*=.88;flash*=.9}
+g.save();if(shake>.5)g.translate(R(-shake,shake),R(-shake,shake));g.drawImage(BG,0,0,W,H);rays(t);bgc(dt);deco(t,dt);
+for(const c of clouds){if(c.yy===undefined)c.yy=c.y;if(c.s==='f')blit(cloudSpr(c.r,c.w,0),c.x,c.yy,1,1,0);else{const k=Math.min(c.t/.3,1),e=1-(1-k)*(1-k);blit(cloudSpr(c.r,c.w,c.grey),c.hx+(m.x-c.hx)*e*(c.ok?.8:.3),c.hy+(m.y-c.hy)*e*(c.ok?.8:.3),1-k*.6,1-e*.85,e*(c.ok?3:-.5))}}
+g.globalCompositeOperation='lighter';for(const p of ps){const a=1-p.l/p.L;g.fillStyle=p.c;g.globalAlpha=a;g.beginPath();if(p.st){const s=p.z*(1+a);g.moveTo(p.x,p.y-s*1.6);g.lineTo(p.x+s*.4,p.y-s*.4);g.lineTo(p.x+s*1.6,p.y);g.lineTo(p.x+s*.4,p.y+s*.4);g.lineTo(p.x,p.y+s*1.6);g.lineTo(p.x-s*.4,p.y+s*.4);g.lineTo(p.x-s*1.6,p.y);g.lineTo(p.x-s*.4,p.y-s*.4)}else g.arc(p.x,p.y,p.z*a,0,7);g.fill()}g.globalAlpha=1;g.globalCompositeOperation='source-over';
+g.textAlign='left';g.textBaseline='middle';g.lineJoin='round';const FW="700 34px Sarabun,'Noto Sans Thai',sans-serif",FN="700 38px Mali,'Noto Sans Thai',sans-serif";for(const f of fl){const yy=f.y-f.t*70;g.globalAlpha=1-f.t;g.lineWidth=7;g.strokeStyle='#fff';g.font=FW;const w1=g.measureText(f.w).width;g.font=FN;const w2=g.measureText(f.n).width,x0=f.x-(w1+12+w2)/2;g.font=FW;g.strokeText(f.w,x0,yy);g.fillStyle=f.c;g.fillText(f.w,x0,yy);g.font=FN;g.strokeText(f.n,x0+w1+12,yy);g.fillText(f.n,x0+w1+12,yy)}g.globalAlpha=1;
+net(t);g.restore();
+if(flash>.02){g.fillStyle=`rgba(255,50,70,${flash*.25})`;g.fillRect(0,0,W,H)}
+if(st==='play'||st==='pause'){const s=Math.ceil(time);if(s!==hs){hs=s;E.tm.textContent=s;E.bar.classList.toggle('low',time<=10)}E.tb.style.transform='scaleX('+time/180+')'}
+requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
+
+<script id="fitkit-js">
+/* fitkit: --fkz = ตัวคูณขนาดปุ่ม/หน้าต่าง ตามขนาดจอ (มือถือแนวตั้ง ≈ 1, แท็บเล็ต/จอคอมใหญ่ขึ้น, จอเตี้ยเล็กลง)
+   และปุ่มเต็มจอ [data-fs] ที่ซ่อนเองถ้าเครื่องหรือหน้าเว็บไม่รองรับ (เช่น iPhone) */
+(function(){
+  var d=document, de=d.documentElement;
+  function vars(){
+    var w=window.innerWidth||de.clientWidth, h=window.innerHeight||de.clientHeight;
+    var z=Math.min(w/390, h/700); z=Math.max(0.8, Math.min(2.0, z));
+    de.style.setProperty('--fkz', z.toFixed(3));
+    de.style.setProperty('--fkzu', Math.max(1,z).toFixed(3));
+    var zh=Math.max(1, Math.min(1.7, Math.min(w/560, h/640)));
+    de.style.setProperty('--fkzh', zh.toFixed(3));
+    de.style.setProperty('--fkh', h+'px');
+    de.classList.toggle('fk-short', h<=520 && w>h);
+  }
+  vars();
+  window.addEventListener('resize', vars);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', vars);
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ vars(); window.dispatchEvent(new Event('resize')); }, 300); });
+  var sup = !!(d.fullscreenEnabled || d.webkitFullscreenEnabled);
+  function isFs(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function sync(){
+    var on=isFs(); de.classList.toggle('fk-on', on);
+    var t = on ? 'ออกจากเต็มจอ (F)' : 'เต็มจอ (F)';
+    Array.prototype.forEach.call(d.querySelectorAll('[data-fs]'), function(b){
+      b.hidden = !sup; b.title = t; b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var l = b.querySelector('.fk-l'); if(l) l.textContent = on ? 'ออกจากเต็มจอ' : 'เต็มจอ';
+    });
+  }
+  function toggle(){
+    try{
+      if(isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else {
+        var req = de.requestFullscreen || de.webkitRequestFullscreen;
+        var r = req && req.call(de);
+        if(r && r.catch) r.catch(function(){ sup=false; sync(); });
+      }
+    }catch(e){ sup=false; sync(); }
+  }
+  function fsBtn(e){ return e.target && e.target.closest ? e.target.closest('[data-fs]') : null; }
+  ['pointerdown','mousedown','touchstart'].forEach(function(t){
+    d.addEventListener(t, function(e){ if(fsBtn(e)) e.stopPropagation(); }, true);
+  });
+  d.addEventListener('click', function(e){ if(fsBtn(e)){ e.preventDefault(); e.stopPropagation(); toggle(); } }, true);
+  d.addEventListener('keydown', function(e){
+    if((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')){ e.preventDefault(); toggle(); }
+  });
+  function changed(){ sync(); setTimeout(function(){ vars(); window.dispatchEvent(new Event('resize')); }, 80); }
+  d.addEventListener('fullscreenchange', changed);
+  d.addEventListener('webkitfullscreenchange', changed);
+  sync();
+
+  /* ย่อ/ขยายหน้าต่างเมนู-สรุปผลให้พอดีจอ: วัดขนาดจริงของเนื้อหา แล้วตั้ง zoom ให้เต็มความสูงที่มี
+     จอใหญ่ขยายได้ถึง 1.6 เท่า จอเตี้ยย่อได้ถึง 0.75 เท่า ถ้ายังไม่พอค่อยเลื่อนดู */
+  var FMIN=0.75, FMAX=1.6, overlays=[], mo=null, pend=0;
+  function shown(el){ return !el.hidden && el.getClientRects().length>0 && getComputedStyle(el).display!=='none'; }
+  function natural(ov){
+    var top=Infinity, bot=-Infinity, kids=ov.children;
+    for(var i=0;i<kids.length;i++){
+      var k=kids[i]; if(!k.offsetParent && getComputedStyle(k).position!=='fixed') continue;
+      var cs=getComputedStyle(k); if(cs.position==='absolute'||cs.position==='fixed') continue;
+      var t=k.offsetTop, b=k.offsetTop+Math.max(k.offsetHeight, k.scrollHeight);  /* รวมส่วนที่ซ่อนอยู่ในกล่องเลื่อนด้วย */
+      if(t<top) top=t; if(b>bot) bot=b;
+    }
+    return bot>top ? bot-top : 0;
+  }
+  function fitOne(ov){
+    ov.style.zoom='';
+    var cs=getComputedStyle(ov);
+    var availH=ov.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    var h=natural(ov); if(!h || availH<=0) return;
+    var w=window.innerWidth||de.clientWidth;
+    var z=Math.min(FMAX, availH/h, w/390); z=Math.max(FMIN, z);
+    if(Math.abs(z-1)>0.01) ov.style.zoom=z.toFixed(3);
+    for(var i=0;i<3 && z>FMIN;i++){
+      var oh=ov.scrollHeight>ov.clientHeight+2 ? ov.clientHeight/ov.scrollHeight : 1;
+      var ow=ov.scrollWidth>ov.clientWidth+2 ? ov.clientWidth/ov.scrollWidth : 1;
+      var k=Math.min(oh,ow); if(k>=1) break;
+      z=Math.max(FMIN, z*k*0.99); ov.style.zoom=z.toFixed(3);
+    }
+  }
+  function refit(){
+    pend=0;
+    overlays.forEach(function(ov){ if(shown(ov)) fitOne(ov); });
+    if(mo) mo.takeRecords();
+  }
+  function later(){ if(!pend) pend=requestAnimationFrame(refit); }
+  window.FKfit=function(sel){
+    overlays=Array.prototype.slice.call(d.querySelectorAll(sel));
+    if(!overlays.length) return;
+    if(window.MutationObserver){
+      mo=new MutationObserver(later);  /* การเปลี่ยนแปลงที่เราทำเองถูกทิ้งด้วย takeRecords() ใน refit */
+      overlays.forEach(function(ov){ mo.observe(ov,{attributes:true,attributeFilter:['class','hidden','style'],childList:true,subtree:true,characterData:true}); });
+    }
+    window.addEventListener('resize', later);
+    if(d.fonts && d.fonts.ready) d.fonts.ready.then(later);
+    later(); setTimeout(later, 400);
+  };
+})();
+FKfit('.ov');
+</script>
+</body></html>
